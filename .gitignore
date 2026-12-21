@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite databases & lock files (auto-created & seeded on startup)
+*.db
+*.db-wal
+*.db-shm
+
+# Temporary extraction dumps
+_planner_compact.txt
+_pro_dump_full.txt
+_pro_focus.txt
+_spec_extracted.txt
+_workbooks_dump.txt
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
