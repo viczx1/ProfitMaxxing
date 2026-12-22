@@ -13,9 +13,8 @@ npm run dev         # http://localhost:5173
 
 ## Deploy to Vercel
 
-Import the Git repository in Vercel, set **Root Directory** to `lpg-planner/client` with the **Vite**
-preset, and deploy. No environment variables are needed. If the Root Directory is left at the
-repository root, `vercel.json` there builds the same site.
+Import the Git repository in Vercel, set **Root Directory** to `lpg-planner/client`, and deploy.
+`vercel.json` in that folder sets the build commands. No environment variables are needed.
 
 ## Where the data lives
 

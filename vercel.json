@@ -1,7 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm ci --prefix lpg-planner/client",
-  "buildCommand": "npm run build --prefix lpg-planner/client",
-  "outputDirectory": "lpg-planner/client/dist"
-}
