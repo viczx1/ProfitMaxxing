@@ -13,8 +13,9 @@ npm run dev         # http://localhost:5173
 
 ## Deploy to Vercel
 
-Import the Git repository in Vercel and deploy. `vercel.json` at the repository root sets the
-install command, build command and output folder, so leave the project settings at their defaults.
+Import the Git repository in Vercel, set **Root Directory** to `lpg-planner/client` with the **Vite**
+preset, and deploy. No environment variables are needed. If the Root Directory is left at the
+repository root, `vercel.json` there builds the same site.
 
 ## Where the data lives
 
@@ -38,8 +39,8 @@ The whole workbook is one JSON document in the browser's `localStorage`, under t
 | `lib/plannerEngine.js` | Trip calculations |
 | `pages/planner/` | The workbook tabs |
 
-`server/` is the earlier Express + SQLite backend, along with the older screens in `client/src/pages/*.jsx`
-that depended on it. The app no longer uses either, and neither is deployed.
+The older screens in `client/src/pages/*.jsx` belonged to an Express + SQLite backend that has been
+removed (last present in commit `2ccb676`). The app does not load them.
 
 ## Calculation rules
 
