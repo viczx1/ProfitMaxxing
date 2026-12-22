@@ -26,3 +26,6 @@ _workbooks_dump.txt
 *.log
 .DS_Store
 Thumbs.db
+
+# Exported workbook backups (client data)
+lpg-trip-planner-backup*.json

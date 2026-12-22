@@ -2,12 +2,9 @@ import { createContext, useContext, useState, useEffect, useMemo, useRef, useCal
 import { plannerApi } from '../lib/plannerApi';
 import { computeScenario } from '../lib/plannerEngine';
 
-const PlannerContext = createContext(null);
+export { uid } from '../lib/uid';
 
-export function uid() {
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
-  return 'id-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-}
+const PlannerContext = createContext(null);
 
 export function PlannerProvider({ children }) {
   const [wb, setWb] = useState(null);
@@ -48,7 +45,9 @@ export function PlannerProvider({ children }) {
         console.error(`Save failed (${key}):`, err);
         setError(err.message || 'Save failed');
         setSaveStatus('error');
-        // Keep UI strictly synchronized with SQLite if server rejected (e.g. 409 delete in-use point, 400 duplicate)
+        // Nothing wrong with the edit itself: keep it on screen so it can be backed up
+        if (err.storageFailed) return;
+        // Put the UI back to what is stored if the edit was rejected (e.g. deleting an in-use point, a duplicate name)
         try {
           const fresh = await plannerApi.load();
           setWb(fresh);

@@ -27,7 +27,7 @@ const TABS = [
 function WorkbookShell() {
   const { theme, toggle } = useTheme();
   const {
-    loading, saveStatus, error, setError,
+    wb, loading, saveStatus, error, setError,
     activeTab, setActiveTab, resetSample, importBackup, reload,
   } = usePlanner();
   const fileRef = useRef(null);
@@ -36,6 +36,17 @@ function WorkbookShell() {
   const handleReset = async () => {
     if (!window.confirm('Reset all tabs to the sample Excel workbook data? Your current edits will be replaced.')) return;
     await resetSample();
+  };
+
+  // Exports what is on screen, so it still works if the browser refuses to save
+  const handleBackup = () => {
+    const json = JSON.stringify(plannerApi.buildBackup(wb), null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lpg-trip-planner-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleImport = async (e) => {
@@ -74,13 +85,15 @@ function WorkbookShell() {
               {saveStatus === 'error' && <><AlertTriangle className="w-3 h-3 text-red-400" /> Error</>}
             </span>
 
-            <a
-              href={plannerApi.exportUrl}
+            <button
+              type="button"
+              onClick={handleBackup}
+              disabled={!wb}
               className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] bg-white/10 hover:bg-white/20"
               title="Export backup JSON"
             >
               <Download className="w-3 h-3" /> <span className="hidden sm:inline">Backup</span>
-            </a>
+            </button>
 
             <button
               type="button"
